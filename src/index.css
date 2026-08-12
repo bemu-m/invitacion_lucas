@@ -42,3 +42,16 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.leaf-shape {
+  position: absolute;
+  background: var(--color-sage);
+  opacity: 0.55;
+  border: 1px solid var(--color-jungle);
+}
+.leaf-shape--round {
+  border-radius: 0% 100% 0% 100% / 0% 100% 0% 100%;
+}
+.leaf-shape--pointed {
+  border-radius: 100% 0% 100% 0% / 100% 0% 100% 0%;
+}

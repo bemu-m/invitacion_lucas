@@ -1,18 +1,26 @@
 import { eventInfo } from '../data/eventInfo';
+import PlantCorner from './PlantCorner';
+import img1 from '../assets/img1.png';
 
 export default function Portada() {
   return (
     <section className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
-      {/* Marco orgánico tipo hoja, en vez de un borde recto genérico */}
       <div className="pointer-events-none absolute inset-3 rounded-[3rem] border-4 border-sage-light" />
 
-      <span className="font-display text-sm font-semibold uppercase tracking-[0.35em] text-clay">Baby Shower</span>
+      <PlantCorner corner="top-left" />
+      <PlantCorner corner="top-right" />
+      <PlantCorner corner="bottom-left" />
+      <PlantCorner corner="bottom-right" />
 
-      <h1 className="font-display mt-3 text-7xl font-800 leading-none text-jungle drop-shadow-sm sm:text-8xl">{eventInfo.babyName}</h1>
+      <img src={img1} alt={eventInfo.babyName} className="relative z-10 h-50 w-50 object-contain drop-shadow-md sm:h-62 sm:w-62" />
 
-      <p className="mt-6 max-w-xs font-body text-lg text-jungle/80 sm:max-w-sm">{eventInfo.message}</p>
+      <span className="relative z-10 mt-4 font-display text-sm font-semibold uppercase tracking-[0.35em] text-clay">Baby Shower</span>
 
-      <span className="mt-8 font-body text-sm text-sage">Con cariño, {eventInfo.parents}</span>
+      <h1 className="font-display relative z-10 mt-3 text-7xl font-800 leading-none text-jungle drop-shadow-sm sm:text-8xl">{eventInfo.babyName}</h1>
+
+      <p className="relative z-10 mt-6 max-w-xs font-body text-lg text-jungle/80 sm:max-w-sm">{eventInfo.message}</p>
+
+      <span className="relative z-10 mt-8 font-body text-sm text-sage">Con cariño, {eventInfo.parents}</span>
     </section>
   );
-}
+} 

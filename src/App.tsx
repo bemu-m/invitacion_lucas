@@ -4,19 +4,32 @@ import FechaHoraLugar from './components/FechaHoraLugar';
 import Ubicacion from './components/Ubicacion';
 import RSVP from './components/RSVP';
 import FootprintTrail from './components/FootprintTrail';
+import ScrollReveal from './components/ScrollReveal';
 
 export default function App() {
   return (
     <div className="bg-leaf-texture min-h-screen">
       <Portada />
+
       <FootprintTrail />
-      <Countdown />
+      <ScrollReveal>
+        <Countdown />
+      </ScrollReveal>
+
       <FootprintTrail />
-      <FechaHoraLugar />
+      <ScrollReveal>
+        <FechaHoraLugar />
+      </ScrollReveal>
+
       <FootprintTrail />
-      <Ubicacion />
+      <ScrollReveal>
+        <Ubicacion />
+      </ScrollReveal>
+
       <FootprintTrail />
-      <RSVP />
+      <ScrollReveal>
+        <RSVP />
+      </ScrollReveal>
     </div>
   );
 }

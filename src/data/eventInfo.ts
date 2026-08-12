@@ -16,7 +16,7 @@ export interface EventInfo {
 export const eventInfo: EventInfo = {
   babyName: 'Lucas',
   parents: 'Papá & Mamá',
-  message: 'Muy pronto un pequeño explorador llegará a la manada. ¡Acompáñanos a celebrarlo!',
+  message: 'Muy pronto un pequeño explorador estará con nosotros. ¡Acompáñanos a celebrarlo!',
   eventDate: '2026-09-06T14:30:00',
   dayLabel: 'Domingo',
   dayNumber: '06',
