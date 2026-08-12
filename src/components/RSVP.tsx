@@ -1,17 +1,41 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { PartyPopper } from 'lucide-react';
 import PlantCorner from './PlantCorner';
 import img5 from '../assets/img5.png';
+import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY } from '../config/emailjs';
 
 export default function RSVP() {
   const [nombre, setNombre] = useState('');
   const [asistencia, setAsistencia] = useState<'si' | 'no' | null>(null);
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!nombre || !asistencia) return;
-    setEnviado(true);
+
+    setEnviando(true);
+    setError(false);
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: nombre,
+          asistencia: asistencia === 'si' ? 'Sí, ahí estaré' : 'No podré ir',
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      setEnviado(true);
+    } catch (err) {
+      console.error('Error al enviar RSVP:', err);
+      setError(true);
+    } finally {
+      setEnviando(false);
+    }
   }
 
   if (enviado) {
@@ -28,7 +52,7 @@ export default function RSVP() {
   return (
     <section className="relative overflow-hidden px-6 py-12 text-center">
       <PlantCorner corner="top-left" />
-      <img src={img5} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-4 -right-2 z-0 h-32 w-32 sm:h-32 sm:w-32 -rotate-6 object-contain" />
+      <img src={img5} alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-2 z-0 h-16 w-16 -rotate-6 object-contain sm:h-20 sm:w-20" />
 
       <h2 className="relative z-10 font-display text-2xl font-700 text-jungle">Confirma tu asistencia</h2>
 
@@ -51,9 +75,11 @@ export default function RSVP() {
           </button>
         </div>
 
-        <button type="submit" className="mt-2 rounded-full bg-clay px-6 py-3 font-body text-sm font-semibold text-cream transition-colors hover:opacity-90 disabled:opacity-40" disabled={!nombre || !asistencia}>
-          Confirmar
+        <button type="submit" className="mt-2 rounded-full bg-clay px-6 py-3 font-body text-sm font-semibold text-cream transition-colors hover:opacity-90 disabled:opacity-40" disabled={!nombre || !asistencia || enviando}>
+          {enviando ? 'Enviando...' : 'Confirmar'}
         </button>
+
+        {error && <p className="text-sm text-red-500">Hubo un problema al enviar. Intenta de nuevo.</p>}
       </form>
     </section>
   );
