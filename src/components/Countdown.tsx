@@ -37,7 +37,7 @@ export default function Countdown() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-6 py-10 text-center">
+    <section id="countdown" className="relative overflow-hidden px-6 py-10 text-center">
       <PlantCorner corner="bottom-left" />
       <img src={img2} alt="" aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 z-0 h-32 w-32 sm:h-32 sm:w-32 rotate-6 object-contain" />
 

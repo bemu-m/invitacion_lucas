@@ -1,6 +1,7 @@
 import { eventInfo } from '../data/eventInfo';
 import PlantCorner from './PlantCorner';
 import img1 from '../assets/img1.png';
+import ScrollDownButton from './ScrollDownButton';
 
 export default function Portada() {
   return (
@@ -21,6 +22,8 @@ export default function Portada() {
       <p className="relative z-10 mt-6 max-w-xs font-body text-lg text-jungle/80 sm:max-w-sm">{eventInfo.message}</p>
 
       <span className="relative z-10 mt-8 font-body text-sm text-sage">Con cariño, {eventInfo.parents}</span>
+
+      <ScrollDownButton targetId="countdown" />
     </section>
   );
 } 
